@@ -72,9 +72,9 @@ Follow these steps to get the project up and running locally.
 
 ### 1. Clone the Repository
 
-git clone 
+git clone https://github.com/samdev652/PlanWise360.git
 cd Planwise360
-
+```
 
 ### 2. Backend Setup (Django)
 
@@ -99,10 +99,12 @@ python manage.py migrate
 
 # Start the Django development server (ASGI for Channels)
 python manage.py runserver
+```
 
 ### 3. Frontend Setup (Next.js)
 
 Open a second terminal and navigate to the `frontend` directory:
+
 cd frontend
 
 # Install Node modules
@@ -110,9 +112,11 @@ npm install
 
 # Start the Next.js development server
 npm run dev
+```
 
 ### 4. Open the App
-Visit [http://localhost:3000](http://localhost:3000) in your browser to view the frontend, and [http://localhost:8000](http://localhost:8000) to access the Django API layer.
+Visit [http://localhost:3000](http://localhost:3000) in your browser to view the frontend, and 
+[http://localhost:8000](http://localhost:8000) to access the Django API layer.
 
 
 ## 🤝 Contributing
