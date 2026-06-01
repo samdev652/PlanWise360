@@ -4,7 +4,6 @@
 
 Planwise360 is a full-stack application leveraging the power of **Next.js** for a lightning-fast, reactive frontend and a robust **Django/Channels** backend for real-time WebSocket communication, AI integration, and rock-solid data tracking.
 
-
 ## ✨ Key Features
 
 - **Real-Time Dashboard:** Your metrics, tasks, and goals instantly sync across all your devices using WebSockets (Django Channels) with zero-latency updates.
@@ -15,7 +14,6 @@ Planwise360 is a full-stack application leveraging the power of **Next.js** for 
 - **Rich Notifications & Alerts:** Cross-platform notification system combining real-time UI bells, unread counts, notification dropdowns, and outbound HTML SMTP emails.
 - **PDF Report Generation:** Compile your productivity stats into downloadable reports.
 - **Collaborative Architecture:** Built-in routes and data structures designed for multiuser synchronization and permissions.
-
 
 ## 🛠 Tech Stack
 
@@ -38,9 +36,9 @@ Planwise360 is a full-stack application leveraging the power of **Next.js** for 
 - The top-left dashboard bell now shows actual unread notifications from the backend notification store.
 - Backend validation currently passes with `python manage.py check` inside the project virtual environment.
 
-
 ## 📂 Project Structure
 
+```text
 Planwise360/
 ├── backend/                  # Django Python Server
 │   ├── collaboration/        # Multi-user synchronization
@@ -65,6 +63,7 @@ Planwise360/
     │   └── store/            # Client-side state management
     ├── package.json
     └── tailwind.config.js    # UI Style engine
+```
 
 ## 🚀 Getting Started
 
@@ -72,6 +71,7 @@ Follow these steps to get the project up and running locally.
 
 ### 1. Clone the Repository
 
+```bash
 git clone https://github.com/samdev652/PlanWise360.git
 cd Planwise360
 ```
@@ -80,6 +80,7 @@ cd Planwise360
 
 Open a new terminal and navigate to the `backend` directory:
 
+```bash
 cd backend
 
 # Create a virtual environment
@@ -105,6 +106,7 @@ python manage.py runserver
 
 Open a second terminal and navigate to the `frontend` directory:
 
+```bash
 cd frontend
 
 # Install Node modules
@@ -115,9 +117,7 @@ npm run dev
 ```
 
 ### 4. Open the App
-Visit [http://localhost:3000](http://localhost:3000) in your browser to view the frontend, and 
-[http://localhost:8000](http://localhost:8000) to access the Django API layer.
-
+Visit [http://localhost:3000](http://localhost:3000) in your browser to view the frontend, and [http://localhost:8000](http://localhost:8000) to access the Django API layer.
 
 ## 🤝 Contributing
 Contributions, issues, and feature requests are welcome! 
@@ -126,7 +126,6 @@ Contributions, issues, and feature requests are welcome!
 3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
 4. Push to the Branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
-
 
 ## 📄 License
 Distributed under the MIT License. See `LICENSE` for more information.
