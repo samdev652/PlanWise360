@@ -4,7 +4,7 @@ import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/store/useAuth";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Edit3, Sparkles } from "lucide-react";
+import { ArrowLeft, Edit3, CircleUserRound } from "lucide-react";
 import { toast } from "sonner";
 
 // TipTap Editor
@@ -139,7 +139,7 @@ export default function DiaryEntryPage({ params }: { params: Promise<{ date: str
           
           <div className="ml-auto">
              <Button variant="secondary" onClick={generateAIPrompt} disabled={isGenerating}>
-                 <Sparkles className="w-4 h-4 mr-2 text-primary" />
+               <CircleUserRound className="w-4 h-4 mr-2 text-primary" />
                  {isGenerating ? "Gemini is reflecting..." : "Get AI Prompt"}
              </Button>
           </div>

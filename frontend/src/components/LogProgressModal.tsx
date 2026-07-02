@@ -62,7 +62,7 @@ export default function LogProgressModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[400px] bg-background/95 backdrop-blur-xl border-border/50">
+      <DialogContent className="sm:max-w-[400px] bg-background/95 backdrop-blur-2xl border-border/70 rounded-[1.4rem] shadow-2xl shadow-slate-900/10">
         <DialogHeader>
           <DialogTitle>Log Progress</DialogTitle>
         </DialogHeader>
@@ -76,7 +76,7 @@ export default function LogProgressModal({
               value={formData.value_added}
               onChange={(e) => setFormData({ ...formData, value_added: e.target.value })}
               placeholder={`E.g., 5`}
-              className="bg-background/50"
+              className="bg-background/60 h-12 rounded-xl"
             />
           </div>
           
@@ -86,13 +86,13 @@ export default function LogProgressModal({
               value={formData.note}
               onChange={(e) => setFormData({ ...formData, note: e.target.value })}
               placeholder="How did it go?"
-              className="bg-background/50"
+              className="bg-background/60 h-12 rounded-xl"
             />
           </div>
 
           <DialogFooter className="pt-4">
-            <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
-            <Button type="submit" disabled={isLoading} className="bg-primary text-primary-foreground">
+            <Button type="button" variant="ghost" onClick={onClose} className="rounded-full">Cancel</Button>
+            <Button type="submit" disabled={isLoading} className="bg-primary text-primary-foreground rounded-full shadow-lg shadow-primary/15">
               {isLoading ? "Saving..." : "Save Progress"}
             </Button>
           </DialogFooter>

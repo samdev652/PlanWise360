@@ -18,7 +18,7 @@ export default function TaskDetailSheet({ task, isOpen, onClose, onMarkComplete 
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent className="bg-background/95 backdrop-blur-xl border-border/50 sm:max-w-md">
+      <SheetContent className="bg-background/95 backdrop-blur-2xl border-border/70 sm:max-w-md rounded-l-[1.4rem] shadow-2xl shadow-slate-900/10">
         <SheetHeader className="mb-6">
           <div className="flex items-center gap-2 mb-2">
             <Badge variant="outline" className={priorityColors[task.priority] || "bg-primary/10 text-primary"}>
@@ -53,7 +53,7 @@ export default function TaskDetailSheet({ task, isOpen, onClose, onMarkComplete 
           {task.status !== "COMPLETED" && onMarkComplete && (
             <Button
               type="button"
-              className="w-full bg-green-600 hover:bg-green-700 text-white"
+              className="w-full bg-green-600 hover:bg-green-700 text-white rounded-full shadow-lg shadow-green-600/10"
               onClick={() => onMarkComplete(task.id)}
             >
               <CheckCircle2 className="w-4 h-4 mr-2" />

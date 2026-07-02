@@ -66,62 +66,66 @@ export default function CollaborationPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div className="space-y-6 relative">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.06),_transparent_24%)]" />
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 relative z-10">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Collaboration Hub</h1>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/70 border border-border/70 text-xs font-medium uppercase tracking-[0.18em] text-primary shadow-sm backdrop-blur-xl mb-3">
+            Shared spaces
+          </div>
+          <h1 className="text-3xl font-semibold tracking-tight">Collaboration Hub</h1>
           <p className="text-muted-foreground mt-1">Manage shared workspaces and collaborate with your team.</p>
         </div>
 
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-          <DialogTrigger render={<Button className="gap-2" />}>
+            <DialogTrigger render={<Button className="gap-2 rounded-full shadow-lg shadow-primary/15" />}>
               <Plus className="w-4 h-4" /> Create Workspace
           </DialogTrigger>
-          <DialogContent>
+            <DialogContent className="rounded-[1.4rem] border-border/70 bg-background/95 backdrop-blur-2xl">
             <DialogHeader>
               <DialogTitle>Create New Workspace</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
                 <label className="text-sm font-medium">Workspace Title</label>
-                <Input placeholder="e.g. Marketing Q3 Campaign" value={newTitle} onChange={e => setNewTitle(e.target.value)} />
+                <Input placeholder="e.g. Marketing Q3 Campaign" value={newTitle} onChange={e => setNewTitle(e.target.value)} className="bg-background/60 h-12 rounded-xl" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">Profession / Category (Optional)</label>
-                <Input placeholder="e.g. Design, Engineering" value={newProfession} onChange={e => setNewProfession(e.target.value)} />
+                <Input placeholder="e.g. Design, Engineering" value={newProfession} onChange={e => setNewProfession(e.target.value)} className="bg-background/60 h-12 rounded-xl" />
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setIsModalOpen(false)}>Cancel</Button>
-              <Button onClick={handleCreate}>Create</Button>
+              <Button variant="outline" onClick={() => setIsModalOpen(false)} className="rounded-full">Cancel</Button>
+              <Button onClick={handleCreate} className="rounded-full shadow-lg shadow-primary/15">Create</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
       </div>
 
       {isLoading ? (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
-           {[1, 2, 3].map(i => <div key={i} className="h-40 bg-card rounded-xl" />)}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse relative z-10">
+           {[1, 2, 3].map(i => <div key={i} className="h-40 bg-card/70 rounded-[1.4rem] border border-border/70" />)}
         </div>
       ) : workspaces.length === 0 ? (
-        <div className="text-center py-20 bg-card/30 rounded-2xl border border-border/50 border-dashed">
-          <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+        <div className="text-center py-20 bg-card/60 rounded-[1.4rem] border border-border/70 border-dashed relative z-10">
+          <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-primary/10">
             <Users className="w-8 h-8 text-primary" />
           </div>
           <h3 className="text-xl font-semibold mb-2">No Workspaces Yet</h3>
           <p className="text-muted-foreground max-w-md mx-auto mb-6">
             Create a workspace to start collaborating with others, assigning tasks, and sharing progress.
           </p>
-          <Button onClick={() => setIsModalOpen(true)}>Create First Workspace</Button>
+          <Button onClick={() => setIsModalOpen(true)} className="rounded-full shadow-lg shadow-primary/15">Create First Workspace</Button>
         </div>
       ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
           {workspaces.map((ws) => (
-            <Card key={ws.id} className="hover:shadow-lg transition-all duration-300">
+            <Card key={ws.id} className="hover:shadow-lg transition-all duration-300 border-border/70 rounded-[1.4rem] bg-card/90">
               <CardHeader className="pb-4">
                 <CardTitle className="flex justify-between items-start">
                   <span className="truncate pr-2">{ws.title}</span>
-                  <span className="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full uppercase tracking-wider">
+                  <span className="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full uppercase tracking-[0.18em]">
                     {ws.profession_type}
                   </span>
                 </CardTitle>
@@ -138,7 +142,7 @@ export default function CollaborationPage() {
                      <Briefcase className="w-4 h-4" /> Shared Tasks
                    </div>
                 </div>
-                <Button variant="secondary" className="w-full mt-6 gap-2" onClick={() => router.push(`/dashboard/collab/${ws.id}`)}>
+                 <Button variant="secondary" className="w-full mt-6 gap-2 rounded-full" onClick={() => router.push(`/dashboard/collab/${ws.id}`)}>
                    Enter Workspace
                 </Button>
               </CardContent>

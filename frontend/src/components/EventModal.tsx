@@ -120,7 +120,7 @@ export default function EventModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[500px] bg-background/95 backdrop-blur-xl border-border/50">
+      <DialogContent className="sm:max-w-[500px] bg-background/95 backdrop-blur-2xl border-border/70 rounded-[1.4rem] shadow-2xl shadow-slate-900/10">
         <DialogHeader>
           <DialogTitle>Schedule Event</DialogTitle>
         </DialogHeader>
@@ -132,7 +132,7 @@ export default function EventModal({
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
               placeholder="Event title"
-              className="bg-background/50"
+              className="bg-background/60 h-12 rounded-xl"
             />
           </div>
 
@@ -140,7 +140,7 @@ export default function EventModal({
             <div className="space-y-2">
               <Label>Type</Label>
               <Select value={formData.event_type} onValueChange={(v) => setFormData({ ...formData, event_type: v || "" })}>
-                <SelectTrigger className="bg-background/50">
+                <SelectTrigger className="bg-background/60 h-12 rounded-xl w-full">
                   <SelectValue placeholder="Select" />
                 </SelectTrigger>
                 <SelectContent>
@@ -178,7 +178,7 @@ export default function EventModal({
                 type="datetime-local"
                 value={formData.start_datetime}
                 onChange={(e) => setFormData({ ...formData, start_datetime: e.target.value })}
-                className="bg-background/50"
+                className="bg-background/60 h-12 rounded-xl"
               />
             </div>
             <div className="space-y-2">
@@ -188,7 +188,7 @@ export default function EventModal({
                 type="datetime-local"
                 value={formData.end_datetime}
                 onChange={(e) => setFormData({ ...formData, end_datetime: e.target.value })}
-                className="bg-background/50"
+                className="bg-background/60 h-12 rounded-xl"
               />
             </div>
           </div>
@@ -199,14 +199,14 @@ export default function EventModal({
               value={formData.location}
               onChange={(e) => setFormData({ ...formData, location: e.target.value })}
               placeholder="e.g., Zoom Link or Office Address"
-              className="bg-background/50"
+                className="bg-background/60 h-12 rounded-xl"
             />
           </div>
 
           <div className="space-y-2">
             <Label>Link to Task (Optional)</Label>
             <Select value={formData.linked_task} onValueChange={(v) => setFormData({ ...formData, linked_task: v || "" })}>
-              <SelectTrigger className="bg-background/50">
+              <SelectTrigger className="bg-background/60 h-12 rounded-xl w-full">
                 <SelectValue placeholder="Select a task" />
               </SelectTrigger>
               <SelectContent>
@@ -219,7 +219,7 @@ export default function EventModal({
           </div>
 
           {/* AI Reminder Section */}
-          <div className="p-4 border border-primary/20 rounded-xl bg-primary/5 space-y-3">
+          <div className="p-4 border border-primary/15 rounded-[1.2rem] bg-primary/5 space-y-3">
             <div className="flex items-center justify-between">
               <Label className="flex items-center gap-2 text-primary font-medium">
                 <span className="text-base">✨</span> AI Smart Reminder
@@ -228,7 +228,7 @@ export default function EventModal({
                 type="button" 
                 variant="outline" 
                 size="sm"
-                className="h-8 border-primary/20 text-xs hover:bg-primary/10"
+                className="h-8 border-primary/20 text-xs hover:bg-primary/10 rounded-full"
                 onClick={async () => {
                   if (!formData.start_datetime) {
                     toast.error("Please set a Start Date first");
@@ -268,7 +268,7 @@ export default function EventModal({
                 {suggestions.map((s: any, i) => (
                   <div 
                     key={i}
-                    className="p-2.5 rounded-lg border border-border/50 bg-background hover:border-primary/50 cursor-pointer transition-colors text-sm"
+                    className="p-2.5 rounded-xl border border-border/60 bg-background hover:border-primary/50 cursor-pointer transition-colors text-sm"
                     onClick={() => {
                       toast.success(`Reminder set for: ${s.label}`);
                     }}
@@ -282,8 +282,8 @@ export default function EventModal({
           </div>
 
           <DialogFooter className="pt-4">
-            <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
-            <Button type="submit" disabled={isLoading} className="bg-primary text-primary-foreground">
+            <Button type="button" variant="ghost" onClick={onClose} className="rounded-full">Cancel</Button>
+            <Button type="submit" disabled={isLoading} className="bg-primary text-primary-foreground rounded-full shadow-lg shadow-primary/15">
               {isLoading ? "Saving..." : "Schedule Event"}
             </Button>
           </DialogFooter>

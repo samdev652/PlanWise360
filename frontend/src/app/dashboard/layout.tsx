@@ -17,7 +17,7 @@ import {
   Moon,
   Sun,
   Loader2,
-  Sparkles,
+  CircleUserRound,
   Clock,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -173,26 +173,34 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     .toUpperCase() || "U";
 
   return (
-    <div className="min-h-screen bg-background flex flex-col md:flex-row">
+    <div className="min-h-screen relative overflow-hidden flex flex-col md:flex-row bg-[#08111f] text-slate-100">
+      <div className="absolute inset-0 pointer-events-none opacity-70 [background-image:linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:72px_72px]" />
+      <div className="absolute top-0 left-0 h-[28rem] w-[28rem] rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-[-8rem] right-[-4rem] h-[24rem] w-[24rem] rounded-full bg-white/5 blur-3xl pointer-events-none" />
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex w-64 flex-col border-r border-border/40 bg-card/50 backdrop-blur-xl z-20">
-        <div className="p-6 flex items-center justify-between">
+      <aside className="hidden md:flex w-72 flex-col border-r border-white/10 bg-white/5 backdrop-blur-2xl z-20 relative">
+        <div className="p-6 flex items-center justify-between border-b border-white/10">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-6 h-6 text-primary" />
-            <span className="text-xl font-bold tracking-tight">PlanWise 360</span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5">
+              <CircleUserRound className="w-5 h-5 text-sky-300" />
+            </div>
+            <div className="leading-tight">
+              <div className="text-sm font-semibold tracking-[0.18em] uppercase text-slate-100">PlanWise 360</div>
+              <div className="text-[11px] text-slate-400">Dashboard</div>
+            </div>
           </div>
           <NotificationsPopover notifications={notifications} unreadNotifications={unreadNotifications} />
         </div>
 
         {/* User Profile Card */}
         <div className="px-6 pb-6">
-          <div className="p-4 rounded-2xl bg-background/50 border border-border/50 flex flex-col items-center text-center">
-            <Avatar className="h-16 w-16 border-2 border-primary/20 mb-3">
+          <div className="p-4 rounded-[1.35rem] bg-white/5 border border-white/10 flex flex-col items-center text-center shadow-sm backdrop-blur-xl">
+            <Avatar className="h-16 w-16 border-2 border-sky-300/20 mb-3 shadow-md">
               <AvatarImage src={user.profile_picture || ""} alt={displayName} />
-              <AvatarFallback className="bg-primary/10 text-primary text-lg">{initials}</AvatarFallback>
+              <AvatarFallback className="bg-sky-300/10 text-sky-100 text-lg">{initials}</AvatarFallback>
             </Avatar>
-            <h3 className="font-semibold">{displayName}</h3>
-            <span className="mt-1 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-medium tracking-wide uppercase">
+            <h3 className="font-semibold leading-tight text-white">{displayName}</h3>
+            <span className="mt-2 px-2.5 py-0.5 rounded-full bg-white/10 text-sky-200 text-[11px] font-medium tracking-[0.18em] uppercase">
               {user.profession_display}
             </span>
           </div>
@@ -205,14 +213,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center justify-between px-3 py-2.5 rounded-xl transition-all duration-200 ${
+                className={`flex items-center justify-between px-3 py-3 rounded-2xl transition-all duration-200 ${
                   isActive
-                    ? "bg-primary text-primary-foreground font-medium shadow-md shadow-primary/20"
-                    : "text-muted-foreground hover:bg-primary/10 hover:text-foreground"
+                    ? "bg-white text-slate-950 font-medium shadow-lg shadow-black/10"
+                    : "text-slate-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <item.icon className={`w-5 h-5 ${isActive ? "" : "text-muted-foreground"}`} />
+                  <item.icon className={`w-5 h-5 ${isActive ? "" : "text-slate-400"}`} />
                   {item.label}
                 </div>
                 {item.badgeKey === "overdueTasks" && overdueCount > 0 && (
@@ -225,10 +233,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           })}
         </nav>
 
-        <div className="p-4 mt-auto border-t border-border/40 space-y-2">
+        <div className="p-4 mt-auto border-t border-border/60 space-y-2">
           <Button
             variant="ghost"
-            className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-primary/10 rounded-xl"
+            className="w-full justify-start text-slate-300 hover:text-white hover:bg-white/10 rounded-2xl"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           >
             {theme === "dark" ? (
@@ -245,7 +253,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </Button>
           <Button
             variant="ghost"
-            className="w-full justify-start text-destructive hover:bg-destructive/10 hover:text-destructive rounded-xl"
+            className="w-full justify-start text-red-300 hover:bg-red-500/10 hover:text-red-200 rounded-2xl"
             onClick={logout}
           >
             <LogOut className="w-5 h-5 mr-3" />
@@ -256,13 +264,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col min-w-0 pb-20 md:pb-0 h-screen overflow-y-auto relative">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 blur-[120px] rounded-full pointer-events-none" />
         
         {/* Mobile Header */}
-        <header className="md:hidden sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border/40 bg-background/95 px-4 backdrop-blur">
+        <header className="md:hidden sticky top-0 z-30 flex h-16 items-center justify-between border-b border-white/10 bg-[#08111f]/90 px-4 backdrop-blur-2xl">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-primary" />
-            <span className="font-bold tracking-tight">PlanWise 360</span>
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+              <CircleUserRound className="w-4 h-4 text-sky-300" />
+            </div>
+            <span className="font-semibold tracking-[0.18em] uppercase text-xs text-slate-100">PlanWise 360</span>
           </div>
           <div className="flex items-center gap-2">
             <NotificationsPopover notifications={notifications} unreadNotifications={unreadNotifications} />
@@ -270,7 +280,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               variant="ghost"
               size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="rounded-full"
+              className="rounded-full text-slate-100 hover:bg-white/10"
             >
               {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </Button>
@@ -288,7 +298,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background/90 backdrop-blur-xl border-t border-border/40 flex justify-around items-center h-16 px-2">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background/90 backdrop-blur-xl border-t border-border/60 flex justify-around items-center h-16 px-2">
         {NAV_ITEMS.slice(0, 5).map((item) => {
           const isActive = pathname === item.href;
           return (

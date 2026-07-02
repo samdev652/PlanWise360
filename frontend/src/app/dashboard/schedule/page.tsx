@@ -80,32 +80,38 @@ export default function SchedulePage() {
   };
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full relative">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.06),_transparent_24%)]" />
       <style>{`
         /* Customizing FullCalendar to match PlanWise dark theme */
         .fc { --fc-border-color: var(--border); --fc-button-bg-color: var(--primary); --fc-button-border-color: var(--primary); --fc-button-hover-bg-color: var(--primary); --fc-button-hover-border-color: var(--primary); --fc-button-active-bg-color: var(--primary); --fc-button-active-border-color: var(--primary); --fc-today-bg-color: hsl(var(--primary) / 0.1); }
         .fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active { background-color: var(--primary); opacity: 0.8; }
         .fc-theme-standard th, .fc-theme-standard td, .fc-theme-standard .fc-scrollgrid { border-color: var(--border) !important; }
         .fc-toolbar-title { font-size: 1.5rem !important; font-weight: 700 !important; tracking: tight; }
-        .fc-event { border-radius: 6px; padding: 2px 4px; font-size: 0.75rem; cursor: pointer; transition: opacity 0.2s; }
+        .fc-event { border-radius: 12px; padding: 2px 4px; font-size: 0.75rem; cursor: pointer; transition: opacity 0.2s; }
         .fc-event:hover { opacity: 0.8; }
         .fc-daygrid-day-number { color: var(--foreground); padding: 8px !important; }
+        .fc .fc-toolbar { margin-bottom: 1rem; }
+        .fc .fc-toolbar-title { color: var(--foreground); }
       `}</style>
 
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4 relative z-10">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Schedule</h1>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/70 border border-border/70 text-xs font-medium uppercase tracking-[0.18em] text-primary shadow-sm backdrop-blur-xl mb-3">
+            Time grid
+          </div>
+          <h1 className="text-3xl font-semibold tracking-tight">Schedule</h1>
           <p className="text-muted-foreground mt-1 text-sm">Manage your time effectively.</p>
         </div>
-        <Button onClick={() => { setSelectedDate(null); setIsModalOpen(true); }} className="rounded-full">
+        <Button onClick={() => { setSelectedDate(null); setIsModalOpen(true); }} className="rounded-full shadow-lg shadow-primary/15">
           <Plus className="w-5 h-5 mr-1" />
           Add Event
         </Button>
       </div>
 
       {/* Calendar Area */}
-      <div className="glass-card p-6 border-border/50 flex-1 min-h-[700px]">
+      <div className="glass-card p-6 border-border/70 flex-1 min-h-[700px] relative z-10">
         <FullCalendar
           ref={calendarRef}
           plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}

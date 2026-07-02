@@ -66,21 +66,25 @@ export default function DiaryPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto w-full space-y-8">
-      <div className="flex items-center justify-between">
+    <div className="max-w-5xl mx-auto w-full space-y-8 relative">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.06),_transparent_24%)]" />
+      <div className="flex items-center justify-between relative z-10">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/70 border border-border/70 text-xs font-medium uppercase tracking-[0.18em] text-primary shadow-sm backdrop-blur-xl mb-3">
+            Reflection log
+          </div>
+          <h1 className="text-3xl font-semibold tracking-tight flex items-center gap-3">
              <Book className="w-8 h-8 text-primary" />
              Daily Reflections
           </h1>
           <p className="text-muted-foreground mt-1">Track your progress and reflect on your days.</p>
         </div>
-        <Button onClick={() => router.push(`/diary/${format(new Date(), "yyyy-MM-dd")}`)} className="gap-2">
+        <Button onClick={() => router.push(`/diary/${format(new Date(), "yyyy-MM-dd")}`)} className="gap-2 rounded-full shadow-lg shadow-primary/15 relative z-10">
             <Plus className="w-4 h-4" /> Today's Entry
         </Button>
       </div>
 
-      <div className="glass-card p-6 rounded-xl overflow-x-auto">
+      <div className="glass-card p-6 rounded-[1.4rem] overflow-x-auto border-border/70 relative z-10">
         <h2 className="text-lg font-semibold mb-4">Your Journaling Streak</h2>
         <div className="flex gap-1 max-w-full overflow-x-auto pb-2 min-w-max">
             {weeks.map((week, wIndex) => (
@@ -107,8 +111,8 @@ export default function DiaryPage() {
         </div>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="glass-card p-6 rounded-xl">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+        <div className="glass-card p-6 rounded-[1.4rem] border-border/70">
             <h3 className="font-semibold mb-2">Recent Entries</h3>
             {entries.length === 0 ? (
                 <p className="text-muted-foreground text-sm">No entries yet. Start writing today!</p>
@@ -118,7 +122,7 @@ export default function DiaryPage() {
                         <div 
                             key={entry.id} 
                             onClick={() => router.push(`/diary/${entry.date}`)}
-                            className="bg-accent/40 hover:bg-accent/60 cursor-pointer p-3 rounded-lg flex justify-between items-center transition-colors"
+                            className="bg-accent/40 hover:bg-accent/60 cursor-pointer p-3 rounded-2xl flex justify-between items-center transition-colors"
                         >
                             <span>{new Date(entry.date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric'})}</span>
                             <div className="flex items-center gap-3">

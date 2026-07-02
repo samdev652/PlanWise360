@@ -4,8 +4,9 @@ import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 
 export const metadata: Metadata = {
-  title: "PlanWise 360",
-  description: "The AI-Powered Smart Planner",
+  title: "PlanWise 360 | Planning for structured days",
+  description:
+    "PlanWise 360 is a calm, profession-aware planning workspace for tasks, goals, events, and diary notes.",
 };
 
 export default function RootLayout({

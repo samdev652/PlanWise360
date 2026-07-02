@@ -44,22 +44,26 @@ export default function NotificationsPage() {
 
   return (
     <div className="relative h-full flex flex-col space-y-6 max-w-4xl mx-auto w-full">
-      <div className="flex items-center justify-between">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.06),_transparent_24%)]" />
+      <div className="flex items-center justify-between relative z-10">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/70 border border-border/70 text-xs font-medium uppercase tracking-[0.18em] text-primary shadow-sm backdrop-blur-xl mb-3">
+            Inbox
+          </div>
+          <h1 className="text-3xl font-semibold tracking-tight flex items-center gap-3">
             <Bell className="w-8 h-8 text-primary" />
             Notifications
           </h1>
           <p className="text-muted-foreground mt-1">Stay updated with your tasks, goals, and team.</p>
         </div>
-        <button onClick={markAllRead} className="text-sm font-medium text-primary hover:underline">
+        <button onClick={markAllRead} className="text-sm font-medium text-primary hover:underline relative z-10">
           Mark all as read
         </button>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 relative z-10">
         {notifications.length === 0 ? (
-          <div className="text-center py-20 text-muted-foreground glass-card rounded-2xl">
+          <div className="text-center py-20 text-muted-foreground glass-card rounded-[1.4rem] border-border/70">
             No notifications available
           </div>
         ) : (
@@ -68,9 +72,9 @@ export default function NotificationsPage() {
               key={n.id}
               type="button"
               onClick={() => markOneRead(n.id)}
-              className={`text-left w-full glass-card p-4 rounded-xl flex gap-4 transition-all hover:bg-accent/50 group ${n.is_read ? 'opacity-70' : 'border-l-4 border-l-primary'}`}
+              className={`text-left w-full glass-card p-4 rounded-[1.3rem] flex gap-4 transition-all hover:bg-accent/50 group border-border/70 ${n.is_read ? 'opacity-70' : 'border-l-4 border-l-primary'}`}
             >
-              <div className="bg-primary/10 p-3 rounded-full h-fit flex-shrink-0">
+              <div className="bg-primary/10 p-3 rounded-2xl h-fit flex-shrink-0 border border-primary/10">
                 <Bell className="w-5 h-5 text-primary" />
               </div>
               <div className="flex-1">

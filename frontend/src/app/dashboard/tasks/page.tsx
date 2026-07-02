@@ -50,7 +50,7 @@ function SortableTaskCard({ task, onClick, onUpdateStatus, onDelete }: { task: a
       {...attributes}
       {...listeners}
       onClick={() => onClick(task)}
-      className="glass-card p-4 cursor-grab active:cursor-grabbing hover:border-primary/50 transition-colors relative group"
+      className="glass-card p-4 cursor-grab active:cursor-grabbing hover:border-primary/50 transition-all duration-200 relative group border-border/70"
     >
       <div className="flex justify-between items-start mb-2 gap-2">
         <Badge variant="outline" className={priorityColors[task.priority] || "bg-primary/10 text-primary"}>
@@ -138,7 +138,7 @@ function KanbanColumn({ id, title, tasks, onTaskClick, onUpdateStatus, onDelete 
   const { setNodeRef } = useSortable({ id, data: { type: "Column", id } });
 
   return (
-    <div className="flex flex-col bg-background/30 rounded-2xl p-4 border border-border/50 h-full min-h-[500px]">
+    <div className="flex flex-col bg-background/60 rounded-[1.4rem] p-4 border border-border/70 h-full min-h-[500px] backdrop-blur-xl shadow-sm">
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-semibold">{title}</h3>
         <span className="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded-full">
@@ -280,15 +280,19 @@ export default function TasksPage() {
   ];
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full relative">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.06),_transparent_24%)]" />
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4 relative z-10">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Task Management</h1>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/70 border border-border/70 text-xs font-medium uppercase tracking-[0.18em] text-primary shadow-sm backdrop-blur-xl mb-3">
+            Priority board
+          </div>
+          <h1 className="text-3xl font-semibold tracking-tight">Task Management</h1>
           <p className="text-muted-foreground mt-1 text-sm">Organize, track, and conquer your goals.</p>
         </div>
         <div className="flex items-center gap-3 w-full sm:w-auto">
-          <div className="flex items-center bg-background/50 border border-border rounded-lg p-1">
+          <div className="flex items-center bg-background/70 border border-border/70 rounded-full p-1 backdrop-blur-xl">
             <Button 
               variant={viewMode === "kanban" ? "secondary" : "ghost"} 
               size="sm" 
@@ -306,7 +310,7 @@ export default function TasksPage() {
               List
             </Button>
           </div>
-          <Button onClick={() => setIsModalOpen(true)} className="rounded-full shrink-0">
+          <Button onClick={() => setIsModalOpen(true)} className="rounded-full shrink-0 shadow-lg shadow-primary/15">
             <Plus className="w-5 h-5 mr-1" />
             New Task
           </Button>
@@ -316,7 +320,7 @@ export default function TasksPage() {
       {/* Content Area */}
       {viewMode === "kanban" ? (
         <DndContext sensors={sensors} collisionDetection={closestCorners} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
-          <div className="grid md:grid-cols-3 gap-6 h-full min-h-[600px]">
+          <div className="grid md:grid-cols-3 gap-6 h-full min-h-[600px] relative z-10">
             {columns.map(col => (
               <KanbanColumn 
                 key={col.id} 
@@ -331,20 +335,20 @@ export default function TasksPage() {
           </div>
           <DragOverlay>
             {activeTask ? (
-              <div className="glass-card p-4 shadow-2xl scale-105 rotate-2">
+              <div className="glass-card p-4 shadow-2xl scale-105 rotate-2 border-border/70">
                 <h4 className="font-semibold text-sm mb-2">{activeTask.title}</h4>
               </div>
             ) : null}
           </DragOverlay>
         </DndContext>
       ) : (
-        <div className="glass-card p-6 border-border/50">
+        <div className="glass-card p-6 border-border/70 relative z-10">
           <div className="space-y-4">
             {tasks.map(task => (
               <div 
                 key={task.id} 
                 onClick={() => setSelectedTask(task)}
-                className="flex items-center justify-between p-4 rounded-xl border border-border hover:border-primary/50 cursor-pointer transition-colors bg-background/50"
+                className="flex items-center justify-between p-4 rounded-2xl border border-border/70 hover:border-primary/50 cursor-pointer transition-colors bg-background/60"
               >
                 <div className="flex items-center gap-4">
                   <Badge variant="outline" className={task.status === 'COMPLETED' ? 'bg-green-500/10 text-green-500' : ''}>

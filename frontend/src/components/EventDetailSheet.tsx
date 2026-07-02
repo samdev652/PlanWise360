@@ -43,7 +43,7 @@ export default function EventDetailSheet({
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent className="bg-background/95 backdrop-blur-xl border-border/50 sm:max-w-md flex flex-col">
+      <SheetContent className="bg-background/95 backdrop-blur-2xl border-border/70 sm:max-w-md rounded-l-[1.4rem] flex flex-col shadow-2xl shadow-slate-900/10">
         <SheetHeader className="mb-6">
           <div className="flex items-center gap-2 mb-2">
             {!isTask && (
@@ -94,8 +94,8 @@ export default function EventDetailSheet({
         </div>
 
         {!isTask && (
-          <div className="pt-6 border-t border-border/50 mt-auto">
-            <Button variant="destructive" className="w-full" onClick={handleDelete}>
+          <div className="pt-6 border-t border-border/60 mt-auto">
+            <Button variant="destructive" className="w-full rounded-full shadow-lg shadow-destructive/10" onClick={handleDelete}>
               <Trash2 className="w-4 h-4 mr-2" />
               Delete Event
             </Button>

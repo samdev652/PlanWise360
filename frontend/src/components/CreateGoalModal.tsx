@@ -72,7 +72,7 @@ export default function CreateGoalModal({ isOpen, onClose, onGoalCreated }: { is
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[500px] bg-background/95 backdrop-blur-xl border-border/50 max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-[500px] bg-background/95 backdrop-blur-2xl border-border/70 rounded-[1.4rem] max-h-[90vh] overflow-y-auto shadow-2xl shadow-slate-900/10">
         <DialogHeader>
           <DialogTitle>Create New Goal</DialogTitle>
         </DialogHeader>
@@ -84,7 +84,7 @@ export default function CreateGoalModal({ isOpen, onClose, onGoalCreated }: { is
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
               placeholder="E.g., Read 20 books"
-              className="bg-background/50"
+              className="bg-background/60 h-12 rounded-xl"
             />
           </div>
           
@@ -94,7 +94,7 @@ export default function CreateGoalModal({ isOpen, onClose, onGoalCreated }: { is
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               placeholder="Additional details..."
-              className="bg-background/50"
+              className="bg-background/60 h-12 rounded-xl"
             />
           </div>
 
@@ -108,7 +108,7 @@ export default function CreateGoalModal({ isOpen, onClose, onGoalCreated }: { is
                 value={formData.target_value}
                 onChange={(e) => setFormData({ ...formData, target_value: e.target.value })}
                 placeholder="20"
-                className="bg-background/50"
+                className="bg-background/60 h-12 rounded-xl"
               />
             </div>
             <div className="space-y-2">
@@ -118,7 +118,7 @@ export default function CreateGoalModal({ isOpen, onClose, onGoalCreated }: { is
                 value={formData.unit}
                 onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
                 placeholder="books, kg, etc."
-                className="bg-background/50"
+                className="bg-background/60 h-12 rounded-xl"
               />
             </div>
           </div>
@@ -131,7 +131,7 @@ export default function CreateGoalModal({ isOpen, onClose, onGoalCreated }: { is
                 required
                 value={formData.start_date}
                 onChange={(e) => setFormData({ ...formData, start_date: e.target.value })}
-                className="bg-background/50"
+                className="bg-background/60 h-12 rounded-xl"
               />
             </div>
             <div className="space-y-2">
@@ -141,20 +141,20 @@ export default function CreateGoalModal({ isOpen, onClose, onGoalCreated }: { is
                 required
                 value={formData.target_date}
                 onChange={(e) => setFormData({ ...formData, target_date: e.target.value })}
-                className="bg-background/50"
+                className="bg-background/60 h-12 rounded-xl"
               />
             </div>
           </div>
 
           {/* Milestones Builder */}
-          <div className="space-y-2 pt-2 border-t border-border/50">
+          <div className="space-y-2 pt-2 border-t border-border/60">
             <Label>Milestones (Optional)</Label>
             <div className="flex gap-2">
               <Input 
                 value={newMilestoneTitle}
                 onChange={(e) => setNewMilestoneTitle(e.target.value)}
                 placeholder="E.g., Read first 5 books"
-                className="bg-background/50"
+                className="bg-background/60 h-12 rounded-xl"
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     e.preventDefault();
@@ -169,7 +169,7 @@ export default function CreateGoalModal({ isOpen, onClose, onGoalCreated }: { is
             {milestones.length > 0 && (
               <div className="space-y-2 mt-2">
                 {milestones.map((m, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-2 rounded-md bg-primary/5 border border-primary/10">
+                  <div key={idx} className="flex items-center justify-between p-2 rounded-xl bg-primary/5 border border-primary/10">
                     <span className="text-sm">{m.title}</span>
                     <Button type="button" variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-destructive" onClick={() => removeMilestone(idx)}>
                       <X className="w-4 h-4" />
@@ -181,8 +181,8 @@ export default function CreateGoalModal({ isOpen, onClose, onGoalCreated }: { is
           </div>
 
           <DialogFooter className="pt-4">
-            <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
-            <Button type="submit" disabled={isLoading} className="bg-primary text-primary-foreground">
+            <Button type="button" variant="ghost" onClick={onClose} className="rounded-full">Cancel</Button>
+            <Button type="submit" disabled={isLoading} className="bg-primary text-primary-foreground rounded-full shadow-lg shadow-primary/15">
               {isLoading ? "Saving..." : "Create Goal"}
             </Button>
           </DialogFooter>

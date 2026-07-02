@@ -88,7 +88,7 @@ export default function DashboardPage() {
     return <div className="animate-pulse space-y-8">
       <div className="h-10 bg-primary/10 rounded w-1/3"></div>
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {[...Array(4)].map((_, i) => <div key={i} className="h-32 bg-primary/5 rounded-2xl"></div>)}
+        {[...Array(4)].map((_, i) => <div key={i} className="h-32 bg-card/70 rounded-[1.4rem] border border-border/60"></div>)}
       </div>
     </div>;
   }
@@ -124,16 +124,20 @@ export default function DashboardPage() {
   const totalGoals = (summary.goals_breakdown?.active || 0) + (summary.goals_breakdown?.completed || 0) + (summary.goals_breakdown?.abandoned || 0) || 1;
 
   return (
-    <div className="relative h-full flex flex-col">
+    <div className="relative h-full flex flex-col space-y-8">
+      <div className="absolute inset-x-0 -top-6 h-36 pointer-events-none bg-[linear-gradient(to_bottom,rgba(59,130,246,0.08),transparent)]" />
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">Welcome back, {(user.full_name || user.email || "User").split(' ')[0]}</h1>
-        <p className="text-muted-foreground mt-1 text-lg">Here&apos;s what&apos;s happening with your projects today.</p>
+      <div className="relative z-10 space-y-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/70 border border-border/70 text-xs font-medium uppercase tracking-[0.18em] text-primary shadow-sm backdrop-blur-xl">
+          Daily command center
+        </div>
+        <h1 className="text-3xl md:text-4xl font-semibold tracking-tight">Welcome back, {(user.full_name || user.email || "User").split(' ')[0]}</h1>
+        <p className="text-muted-foreground text-lg max-w-2xl">Here&apos;s what&apos;s happening with your projects today.</p>
       </div>
 
       {/* Key Metrics */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
-        <div className="glass-card p-6 flex flex-col relative overflow-hidden group">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="glass-card p-6 flex flex-col relative overflow-hidden group border-border/70">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-medium text-muted-foreground tracking-wide text-sm uppercase">Tasks (Today)</h3>
             <CheckCircle2 className="w-5 h-5 text-primary" />
@@ -148,7 +152,7 @@ export default function DashboardPage() {
           <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/5 rounded-full group-hover:scale-150 transition-transform duration-500" />
         </div>
 
-        <div className="glass-card p-6 flex flex-col relative overflow-hidden group">
+        <div className="glass-card p-6 flex flex-col relative overflow-hidden group border-border/70">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-medium text-muted-foreground tracking-wide text-sm uppercase">Upcoming Events</h3>
             <Clock className="w-5 h-5 text-primary" />
@@ -163,7 +167,7 @@ export default function DashboardPage() {
           <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/5 rounded-full group-hover:scale-150 transition-transform duration-500" />
         </div>
 
-        <div className="glass-card p-6 flex flex-col relative overflow-hidden group">
+        <div className="glass-card p-6 flex flex-col relative overflow-hidden group border-border/70">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-medium text-muted-foreground tracking-wide text-sm uppercase">
               {summary.quick_stats_label}
@@ -180,7 +184,7 @@ export default function DashboardPage() {
           <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/5 rounded-full group-hover:scale-150 transition-transform duration-500" />
         </div>
 
-        <div className="glass-card p-6 flex flex-col relative overflow-hidden group">
+        <div className="glass-card p-6 flex flex-col relative overflow-hidden group border-border/70">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-medium text-muted-foreground tracking-wide text-sm uppercase">Notifications</h3>
             <Bell className="w-5 h-5 text-primary" />
@@ -196,9 +200,9 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-8 mb-8">
+      <div className="grid lg:grid-cols-3 gap-8">
         {/* Goals Progress Chart */}
-        <div className="glass-card p-6 lg:col-span-1 flex flex-col items-center justify-center">
+        <div className="glass-card p-6 lg:col-span-1 flex flex-col items-center justify-center border-border/70">
           <h3 className="font-semibold text-lg self-start mb-2">Goal Progress</h3>
           <p className="text-sm text-muted-foreground self-start mb-6">Driven by targets & system usage.</p>
           <div style={{ position: "relative", width: "100%", height: 200 }}>
@@ -235,21 +239,21 @@ export default function DashboardPage() {
         </div>
 
         {/* Dynamic Widget with Mini Calendar */}
-        <div className="glass-card p-6 lg:col-span-2 flex flex-col">
+        <div className="glass-card p-6 lg:col-span-2 flex flex-col border-border/70">
           <h3 className="font-semibold text-lg mb-2">Upcoming Schedule</h3>
           <p className="text-sm text-muted-foreground mb-6">Quick view of your timeline.</p>
           
-          <div className="flex-1 bg-background/50 rounded-xl border border-border/50 overflow-hidden">
+          <div className="flex-1 bg-background/60 rounded-[1.25rem] border border-border/60 overflow-hidden shadow-inner">
             <MiniCalendar />
           </div>
         </div>
       </div>
 
       {/* System Usage & Interactions Breakdown */}
-      <div className="grid lg:grid-cols-3 gap-8 mb-8">
+      <div className="grid lg:grid-cols-3 gap-8">
         
         {/* System Activity Chart */}
-        <div className="glass-card p-6 flex flex-col">
+        <div className="glass-card p-6 flex flex-col border-border/70">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-lg">System Usage</h3>
             <span className="text-xs font-medium px-2 py-1 bg-primary/10 text-primary rounded-full">Last 7 Days</span>
@@ -275,7 +279,7 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="glass-card p-6 flex flex-col">
+        <div className="glass-card p-6 flex flex-col border-border/70">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-lg">Task Status</h3>
             <span className="text-xs font-medium px-2 py-1 bg-primary/10 text-primary rounded-full">All Tasks</span>
@@ -344,7 +348,7 @@ export default function DashboardPage() {
 
       {/* Top Active Goals */}
       {goalSummary?.top_active_goals?.length > 0 && (
-        <div className="mb-20 md:mb-8">
+        <div className="mb-20 md:mb-8 relative z-10">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-xl">Top Active Goals</h3>
             <Link href="/dashboard/goals">
@@ -358,7 +362,7 @@ export default function DashboardPage() {
               const p = goal.target_value > 0 ? (goal.current_value / goal.target_value) * 100 : 0;
               return (
                 <Link href={`/dashboard/goals/${goal.id}`} key={goal.id}>
-                  <div className="glass-card p-5 h-full flex flex-col hover:-translate-y-1 transition-transform">
+                  <div className="glass-card p-5 h-full flex flex-col hover:-translate-y-1 transition-transform border-border/70">
                     <h4 className="font-bold mb-1 line-clamp-1">{goal.title}</h4>
                     <p className="text-xs text-muted-foreground mb-4">Target: {goal.target_value} {goal.unit}</p>
                     <div className="mt-auto">
@@ -381,11 +385,11 @@ export default function DashboardPage() {
       {/* Floating Action Button (FAB) */}
       <DropdownMenu>
         <DropdownMenuTrigger
-          className="fixed bottom-20 md:bottom-10 right-6 md:right-10 w-14 h-14 rounded-full shadow-2xl shadow-primary/40 p-0 flex items-center justify-center group bg-primary text-primary-foreground hover:bg-primary/80 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="fixed bottom-20 md:bottom-10 right-6 md:right-10 w-14 h-14 rounded-full shadow-2xl shadow-primary/30 p-0 flex items-center justify-center group bg-primary text-primary-foreground hover:bg-primary/90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <Plus className="w-6 h-6 group-hover:scale-125 group-hover:rotate-90 transition-transform duration-300" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-56" sideOffset={16}>
+        <DropdownMenuContent align="end" className="w-56 rounded-2xl border-border/70 bg-background/95 backdrop-blur-2xl" sideOffset={16}>
           <DropdownMenuItem className="cursor-pointer font-medium py-3" onClick={() => setIsTaskModalOpen(true)}>
             <CheckCircle2 className="mr-2 h-4 w-4 text-primary" />
             <span>Create Task</span>

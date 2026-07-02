@@ -104,7 +104,7 @@ export default function TaskModal({ isOpen, onClose, onTaskCreated }: { isOpen: 
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[425px] bg-background/95 backdrop-blur-xl border-border/50">
+      <DialogContent className="sm:max-w-[425px] bg-background/95 backdrop-blur-2xl border-border/70 rounded-[1.4rem] shadow-2xl shadow-slate-900/10">
         <DialogHeader>
           <DialogTitle>Create New Task</DialogTitle>
         </DialogHeader>
@@ -116,7 +116,7 @@ export default function TaskModal({ isOpen, onClose, onTaskCreated }: { isOpen: 
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
               placeholder="E.g., Complete weekly report"
-              className="bg-background/50"
+              className="bg-background/60 h-12 rounded-xl"
             />
           </div>
           
@@ -126,7 +126,7 @@ export default function TaskModal({ isOpen, onClose, onTaskCreated }: { isOpen: 
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               placeholder="Additional details..."
-              className="bg-background/50"
+              className="bg-background/60 h-12 rounded-xl"
             />
           </div>
 
@@ -134,7 +134,7 @@ export default function TaskModal({ isOpen, onClose, onTaskCreated }: { isOpen: 
             <div className="space-y-2">
               <Label>Category</Label>
               <Select value={formData.category} onValueChange={(v) => setFormData({ ...formData, category: v || "" })}>
-                <SelectTrigger className="bg-background/50">
+                <SelectTrigger className="bg-background/60 h-12 rounded-xl w-full">
                   <SelectValue placeholder="Select" />
                 </SelectTrigger>
                 <SelectContent>
@@ -147,7 +147,7 @@ export default function TaskModal({ isOpen, onClose, onTaskCreated }: { isOpen: 
             <div className="space-y-2">
               <Label>Priority</Label>
               <Select value={formData.priority} onValueChange={(v) => setFormData({ ...formData, priority: v || "" })}>
-                <SelectTrigger className="bg-background/50">
+                <SelectTrigger className="bg-background/60 h-12 rounded-xl w-full">
                   <SelectValue placeholder="Select" />
                 </SelectTrigger>
                 <SelectContent>
@@ -167,7 +167,7 @@ export default function TaskModal({ isOpen, onClose, onTaskCreated }: { isOpen: 
                 type="date"
                 value={formData.due_date}
                 onChange={(e) => setFormData({ ...formData, due_date: e.target.value })}
-                className="bg-background/50"
+                className="bg-background/60 h-12 rounded-xl"
               />
             </div>
             <div className="space-y-2">
@@ -176,13 +176,13 @@ export default function TaskModal({ isOpen, onClose, onTaskCreated }: { isOpen: 
                 type="time"
                 value={formData.due_time}
                 onChange={(e) => setFormData({ ...formData, due_time: e.target.value })}
-                className="bg-background/50"
+                className="bg-background/60 h-12 rounded-xl"
               />
             </div>
           </div>
 
           {/* AI Reminder Section */}
-          <div className="p-4 border border-primary/20 rounded-xl bg-primary/5 space-y-3">
+          <div className="p-4 border border-primary/15 rounded-[1.2rem] bg-primary/5 space-y-3">
             <div className="flex items-center justify-between">
               <Label className="flex items-center gap-2 text-primary font-medium">
                 <span className="text-base">✨</span> AI Smart Reminder
@@ -191,7 +191,7 @@ export default function TaskModal({ isOpen, onClose, onTaskCreated }: { isOpen: 
                 type="button" 
                 variant="outline" 
                 size="sm"
-                className="h-8 border-primary/20 text-xs hover:bg-primary/10"
+                className="h-8 border-primary/20 text-xs hover:bg-primary/10 rounded-full"
                 onClick={async () => {
                   if (!formData.due_date) {
                     toast.error("Please set a Due Date first");
@@ -236,6 +236,7 @@ export default function TaskModal({ isOpen, onClose, onTaskCreated }: { isOpen: 
                   <div 
                     key={i}
                     className="p-2.5 rounded-lg border border-border/50 bg-background hover:border-primary/50 cursor-pointer transition-colors text-sm"
+                    className="p-2.5 rounded-xl border border-border/60 bg-background hover:border-primary/50 cursor-pointer transition-colors text-sm"
                     onClick={() => {
                       setSelectedReminder(s);
                       toast.success(`Reminder set for: ${s.label}`);
@@ -253,8 +254,8 @@ export default function TaskModal({ isOpen, onClose, onTaskCreated }: { isOpen: 
           </div>
 
           <DialogFooter className="pt-4">
-            <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
-            <Button type="submit" disabled={isLoading} className="bg-primary text-primary-foreground">
+            <Button type="button" variant="ghost" onClick={onClose} className="rounded-full">Cancel</Button>
+            <Button type="submit" disabled={isLoading} className="bg-primary text-primary-foreground rounded-full shadow-lg shadow-primary/15">
               {isLoading ? "Saving..." : "Create Task"}
             </Button>
           </DialogFooter>
